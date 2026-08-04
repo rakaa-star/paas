@@ -1,0 +1,140 @@
+:root {
+  --premium-accent: 59 130 246; /* sky-500 as rgb components */
+  --premium-accent-2: 34 211 238;
+  --glass-bg: rgba(255,255,255,0.03);
+  --card-elev-1: 0 6px 18px rgba(2,6,23,0.6);
+  --card-elev-2: 0 20px 60px rgba(2,6,23,0.5);
+  --ui-transition: 280ms cubic-bezier(.16,1,.3,1);
+}
+
+/* Interactive cards: premium background, subtle gradient border, glass effect */
+.interactive-card {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%), linear-gradient(90deg, rgba(var(--premium-accent),0.04), rgba(var(--premium-accent-2),0.03));
+  box-shadow: var(--card-elev-1), var(--card-elev-2);
+  border-radius: 1rem;
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  transition: transform var(--ui-transition), box-shadow var(--ui-transition), filter var(--ui-transition);
+  will-change: transform;
+  overflow: hidden;
+}
+
+.interactive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, rgba(var(--premium-accent),0.15), rgba(var(--premium-accent-2),0.08));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.6;
+}
+
+.interactive-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 30px 90px rgba(11, 62, 110, 0.18), 0 10px 30px rgba(2,6,23,0.45);
+  filter: saturate(1.03) brightness(1.02);
+}
+
+/* Card component specific enhancement */
+.card-enhanced {
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 12px 40px rgba(2,6,23,0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Premium button styles */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--ui-transition), box-shadow var(--ui-transition), background-color var(--ui-transition);
+  will-change: transform;
+}
+
+.btn-premium::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  margin: -2px;
+  background: linear-gradient(90deg, rgba(var(--premium-accent),0.9), rgba(var(--premium-accent-2),0.85));
+  z-index: 0;
+  filter: blur(10px);
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity var(--ui-transition), transform var(--ui-transition);
+}
+
+.btn-premium > * { position: relative; z-index: 1; }
+
+.btn-premium:hover::before {
+  opacity: 0.95;
+  transform: scale(1);
+}
+
+.btn-premium:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* Subtle decorative glow for hero and accents */
+.decorative-glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(40px) saturate(120%);
+  opacity: 0.7;
+}
+
+/* Utility: subtle divider */
+.thin-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card, .btn-premium { transition: none !important; transform: none !important; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.12) 40%, rgba(255,255,255,0) 60%);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: ripple 600ms var(--ui-transition) forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Parallax card helper */
+.parallax-card {
+  perspective: 1000px;
+}
+.parallax-card .parallax-layer {
+  transform-style: preserve-3d;
+  transition: transform var(--ui-transition), box-shadow var(--ui-transition);
+}
+.parallax-card:hover .parallax-layer {
+  transform: translateZ(18px) translateY(-6px) translateX(4px);
+}
+.parallax-image {
+  transition: transform 700ms cubic-bezier(.16,1,.3,1);
+}
+.parallax-card:hover .parallax-image {
+  transform: scale(1.04) translateY(-6px);
+}
