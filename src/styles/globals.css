@@ -1,11 +1,26 @@
 /* Global styles */
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
+	color-scheme: dark;
 }
 
 /* Improve momentum/overscroll behavior on supported devices */
 body {
+	min-height: 100vh;
+	background: #05070b;
+	color: #f8fafc;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-overflow-scrolling: touch;
+}
+
+::selection {
+	background: rgba(103, 232, 249, 0.28);
+	color: #ffffff;
+}
+
+:focus-visible {
+	outline: 2px solid rgba(103, 232, 249, 0.8);
+	outline-offset: 3px;
 }
